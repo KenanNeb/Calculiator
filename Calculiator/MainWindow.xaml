@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Calculiator"
         mc:Ignorable="d"
-        Title="Calculiator" BorderThickness="6" FontSize="28" Height="800" Width="410">
+        Title="Calculiator" BorderThickness="6" FontSize="28" Height="800" Width="410"
+        TextInput="Window_TextInput" PreviewKeyDown="Window_PreviewKeyDown">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -22,62 +23,81 @@
                 <ColumnDefinition Width="50"/>
             </Grid.ColumnDefinitions>
         </Grid>
-        <Grid Margin="2" Grid.Row="1">           
-                <Button Background="Transparent" BorderThickness="0">=</Button>
-                <Label Grid.Column="1" Margin="5 0 0 0">Standard</Label>
-            <Button Background="Transparent"  HorizontalAlignment="Right">#</Button>
+        <Grid Margin="2" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Button Name="MenuButton" Background="Transparent" BorderThickness="0" Width="40" HorizontalAlignment="Left" ToolTip="Menu" Click="Menu_Click">
+                ≡
+                <Button.ContextMenu>
+                    <ContextMenu FontSize="16">
+                        <MenuItem Header="Copy" Click="Copy_Click"/>
+                        <MenuItem Name="TopmostItem" Header="Always on top" IsCheckable="True" Click="Topmost_Click"/>
+                        <Separator/>
+                        <MenuItem Header="Exit" Click="Exit_Click"/>
+                    </ContextMenu>
+                </Button.ContextMenu>
+            </Button>
+            <Label Margin="45 0 0 0">Standard</Label>
+            <Button Name="HistoryButton" Background="Transparent" BorderThickness="0" Width="40" HorizontalAlignment="Right" ToolTip="History" Click="History_Click">#</Button>
+            <TextBlock Name="ExpressionText" Grid.Row="1" Margin="10 0" FontSize="18" Foreground="Gray" TextAlignment="Right" TextTrimming="CharacterEllipsis" Height="26"/>
+            <Viewbox Grid.Row="2" Margin="10 0" MaxHeight="70" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <TextBlock Name="DisplayText" FontSize="50" FontWeight="SemiBold" Text="0"/>
+            </Viewbox>
         </Grid>
         <Grid Margin="10 0" Grid.Row="3">
             <StackPanel Orientation="Horizontal">
-                <Button BorderThickness="0" Margin="2" Width="57" Height="50" Background="#FFE7E7E7">MC</Button>
-                <Button BorderThickness="0" Margin="2" Width="57" Height="50">MR</Button>
-                <Button BorderThickness="0" Margin="2" Width="57" Height="50">M+</Button>
-                <Button BorderThickness="0" Margin="2" Width="57" Height="50">M-</Button>
-                <Button BorderThickness="0" Margin="2" Width="57" Height="50">MS</Button>
-                <Button BorderThickness="0" Margin="2" Width="57" Height="50">M</Button>
+                <Button Name="MemoryClearButton" BorderThickness="0" Margin="2" Width="57" Height="50" Click="MemoryClear_Click">MC</Button>
+                <Button Name="MemoryRecallButton" BorderThickness="0" Margin="2" Width="57" Height="50" Click="MemoryRecall_Click">MR</Button>
+                <Button BorderThickness="0" Margin="2" Width="57" Height="50" Click="MemoryAdd_Click">M+</Button>
+                <Button BorderThickness="0" Margin="2" Width="57" Height="50" Click="MemorySubtract_Click">M-</Button>
+                <Button BorderThickness="0" Margin="2" Width="57" Height="50" Click="MemoryStore_Click">MS</Button>
+                <Button Name="MemoryShowButton" BorderThickness="0" Margin="2" Width="57" Height="50" Click="MemoryShow_Click">M</Button>
             </StackPanel>
         </Grid>
         <StackPanel Margin="7" Background="#FFFAFAFA" Grid.Row="4">
             <StackPanel Orientation="Horizontal">
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">%</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">Ok</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">x2</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">1/x</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Percent_Click">%</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="SquareRoot_Click">√</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Square_Click">x²</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Reciprocal_Click">1/x</Button>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">CE</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">C</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">X</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">/</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="ClearEntry_Click">CE</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Clear_Click">C</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Backspace_Click">⌫</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Tag="/" Click="Operator_Click">÷</Button>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">7</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">8</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">9</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">X</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">7</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">8</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">9</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Tag="*" Click="Operator_Click">×</Button>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">4</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">5</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">6</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">-</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">4</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">5</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">6</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Tag="-" Click="Operator_Click">−</Button>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">1</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">2</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">3</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">+</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">1</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">2</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">3</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Tag="+" Click="Operator_Click">+</Button>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal">
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">+_</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">0</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">,</Button>
-                <Button BorderThickness="0" Margin="2" Width="88" Height="50">=</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Negate_Click">±</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Digit_Click">0</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="DecimalPoint_Click">,</Button>
+                <Button BorderThickness="0" Margin="2" Width="88" Height="50" Click="Equals_Click">=</Button>
             </StackPanel>
 
         </StackPanel>
